@@ -373,6 +373,12 @@ export async function getHighestOccurrencesOfAThingMetricUsing2Tables(
                 'Only lowercase letters and underscores are allowed.'
             );
         }
+        if (endMonth === 12) {
+            endMonth = 1;
+            endYear++;
+        } else {
+            endMonth++;
+        }
         conn = await getConnection();
         const [result]: any = await conn.execute(
             `SELECT thing_table.${aThingLabelCol} AS label, COUNT(event_table.id) AS value FROM ${eventTable} AS event_table ` +
@@ -383,7 +389,7 @@ export async function getHighestOccurrencesOfAThingMetricUsing2Tables(
             'GROUP BY label ' +
             'ORDER BY value DESC ' +
             'LIMIT 10',
-            [startYear, startMonth, endYear, endMonth+1]
+            [startYear, startMonth, endYear, endMonth]
         );
         conn.release();
         return result;
@@ -461,6 +467,12 @@ export async function getHighestOccurrencesOfAThingMetricUsing3Tables(
                 'Only lowercase letters and underscores are allowed.'
             );
         }
+        if (endMonth === 12) {
+            endMonth = 1;
+            endYear++;
+        } else {
+            endMonth++;
+        }
         conn = await getConnection();
         const [result]: any = await conn.execute(
             `SELECT thing_ref_table.description AS label, ${sumOrCount}(thing_table.${sumOrCountCol}) AS value FROM ${aThingTable} AS thing_table ` +
@@ -472,7 +484,7 @@ export async function getHighestOccurrencesOfAThingMetricUsing3Tables(
             'GROUP BY label ' +
             'ORDER BY value DESC ' +
             'LIMIT 10',
-            [startYear, startMonth, endYear, endMonth+1]
+            [startYear, startMonth, endYear, endMonth]
         );
         conn.release();
         return result;
