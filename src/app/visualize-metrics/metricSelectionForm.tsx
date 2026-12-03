@@ -44,7 +44,7 @@ export function MetricSelectionForm({ onVisualize }: { onVisualize: (data: any) 
         setMetricOptions(JSON.stringify(METRIC_OPTIONS[prgmCode]));
         setMetric(METRIC_OPTIONS[prgmCode][0].value);
         if (interval === '' && !/^top/.test(METRIC_OPTIONS[prgmCode][0].value)) {
-            setInterval('month');
+            setTimeout(() => setInterval('month'), 50);
         }
 
         setErrors(new Map<string, ErrorModel>());
